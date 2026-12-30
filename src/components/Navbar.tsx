@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Presentation, X } from 'lucide-react';
 
 interface NavbarProps {
   onNavigate?: () => void;
+  onOpenDeck?: () => void;
 }
 
 const NAV_LINKS = [
@@ -14,7 +15,7 @@ const NAV_LINKS = [
   { label: 'Roadmap', href: '#roadmap' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = () => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenDeck }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -86,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
         {/* Desktop Nav Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-6 text-[13.5px] font-semibold"
+          className="hidden lg:flex items-center gap-4 xl:gap-5 text-[13.5px] font-semibold"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -103,6 +104,21 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
         {/* Primary CTA + Mobile Toggle */}
         <div className="flex items-center gap-2 shrink-0">
+          {onOpenDeck && (
+            <button
+              type="button"
+              onClick={onOpenDeck}
+              title="Open 12-Slide Presentation Deck"
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold tracking-tight whitespace-nowrap shrink-0 transition-all border cursor-pointer ${
+                isLight
+                  ? 'bg-[#E0F2FE] text-[#0A2D57] border-[#93C5FD] hover:bg-[#BAE6FD]'
+                  : 'bg-white/12 text-white border-white/25 hover:bg-white/22'
+              }`}
+            >
+              <Presentation className="w-3.5 h-3.5" aria-hidden="true" />
+              Slides
+            </button>
+          )}
           <a
             href="#simulator"
             className={`hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-bold tracking-tight whitespace-nowrap shrink-0 transition-all ${
@@ -154,6 +170,19 @@ export const Navbar: React.FC<NavbarProps> = () => {
               {link.label}
             </a>
           ))}
+          {onOpenDeck && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenDeck();
+              }}
+              className="mt-2 px-4 py-2.5 rounded-full bg-[#E0F2FE] text-[#0A2D57] border border-[#93C5FD] text-center text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Presentation className="w-4 h-4" aria-hidden="true" />
+              12-Slide Presentation Deck
+            </button>
+          )}
           <a
             href="#simulator"
             onClick={() => setMobileOpen(false)}

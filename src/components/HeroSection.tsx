@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, Pause, Play, ShieldCheck, ThermometerSnowflake } from 'lucide-react';
+import { ArrowDown, Pause, Play, Presentation, ShieldCheck, ThermometerSnowflake } from 'lucide-react';
 import type { FaultType, TelemetryPoint } from '../utils/physics';
 
 interface HeroSectionProps {
@@ -10,6 +10,7 @@ interface HeroSectionProps {
   onToggleMotion: () => void;
   onJumpToSimulator: () => void;
   onTriggerDemoAlert: () => void;
+  onOpenDeck?: () => void;
 }
 
 const KPI_CARDS = [
@@ -55,6 +56,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onToggleMotion,
   onJumpToSimulator,
   onTriggerDemoAlert,
+  onOpenDeck,
 }) => {
   const isAlarm = faultState !== 'none';
 
@@ -100,6 +102,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               >
                 View E1–E6 Bench Plan
               </a>
+              {onOpenDeck && (
+                <button
+                  type="button"
+                  onClick={onOpenDeck}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#38BDF8]/18 border border-[#7DD3FC]/45 text-[#E0F2FE] font-semibold text-sm hover:bg-[#38BDF8]/28 transition-colors cursor-pointer"
+                >
+                  <Presentation className="w-4 h-4 text-[#7DD3FC]" aria-hidden="true" />
+                  12-Slide Deck
+                </button>
+              )}
             </div>
           </div>
 

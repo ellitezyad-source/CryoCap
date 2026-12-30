@@ -157,3 +157,59 @@
     radial-gradient(ellipse 55% 50% at 18% 82%, rgba(22, 59, 115, 0.45), transparent 65%),
     linear-gradient(180deg, #06142b 0%, #0a1d3b 55%, #0e2852 100%);
 }
+
+/* Presentation deck compositor-only slide transitions */
+@keyframes slide-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-enter-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-enter-next {
+  animation: slide-enter-right 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.slide-enter-prev {
+  animation: slide-enter-left 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-enter-next,
+  .slide-enter-prev {
+    animation: none !important;
+  }
+}
+
+/* CryoCap poster exact glacial light-blue background palette */
+.poster-sky-bg {
+  background-color: #c3e1f6;
+  background-image:
+    radial-gradient(ellipse 68% 52% at 14% 16%, rgba(255, 255, 255, 0.56), transparent 64%),
+    radial-gradient(ellipse 56% 48% at 88% 82%, rgba(114, 184, 232, 0.42), transparent 62%),
+    radial-gradient(ellipse 48% 42% at 76% 18%, rgba(204, 235, 254, 0.62), transparent 58%),
+    linear-gradient(150deg, #d8effd 0%, #c0e0f6 48%, #a6d0ef 100%);
+}
+
+.poster-stage-backdrop {
+  background-color: #a9d1ee;
+  background-image:
+    radial-gradient(ellipse 75% 60% at 50% 45%, #d6ecfc 0%, #b4d8f2 58%, #98c4e5 100%);
+}
+
+
