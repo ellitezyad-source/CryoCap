@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  /* NeoGuardian + CryoCap unified palette */
+  --color-navy-950: #06142b;
+  --color-navy-900: #0a1d3b;
+  --color-navy-800: #0e2852;
+  --color-navy-700: #163b73;
+  --color-navy-600: #25508f;
+  --color-ice-50: #f6f9fd;
+  --color-ice-100: #edf2f9;
+  --color-ice-200: #dce6f4;
+  --color-ice-300: #c1d3eb;
+  --color-cryo-400: #38bdf8;
+  --color-cryo-500: #0ea5e9;
+  --color-cryo-600: #0284c7;
+  --color-cryo-700: #0369a1;
+  --color-thermal-100: #fef3c7;
+  --color-thermal-200: #fde4a3;
+  --color-thermal-400: #f7b93e;
+  --color-thermal-500: #d97706;
+  --color-safe-100: #d1fae5;
+  --color-safe-500: #10b981;
+  --color-safe-600: #059669;
+  --color-urgent-100: #fee2e2;
+  --color-urgent-500: #ef4444;
+  --color-urgent-600: #dc2626;
+  --color-urgent-700: #b91c1c;
+
+  --font-display: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #edf2f9;
+    color: #0a1d3b;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom animations for coolant flow particles, thermal shimmer, and hero bars */
+@keyframes cryo-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cryo-dash-flow-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 36;
+  }
+}
+
+@keyframes cryo-heat-rise {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes cryo-wave-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes cryo-alarm-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(220, 38, 38, 0);
+  }
+}
+
+.animate-coolant-forward {
+  animation: cryo-dash-flow var(--flow-duration, 1.4s) linear infinite;
+}
+
+.animate-coolant-return {
+  animation: cryo-dash-flow-reverse var(--flow-duration, 1.4s) linear infinite;
+}
+
+.animate-heat-rise {
+  animation: cryo-heat-rise 2.2s ease-in-out infinite;
+}
+
+.animate-alarm-ring {
+  animation: cryo-alarm-pulse 1.5s ease-in-out infinite;
+}
+
+.motion-paused .animate-coolant-forward,
+.motion-paused .animate-coolant-return,
+.motion-paused .animate-heat-rise,
+.motion-paused .animate-wave-bar,
+.motion-paused .animate-alarm-ring {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-coolant-forward,
+  .animate-coolant-return,
+  .animate-heat-rise,
+  .animate-wave-bar,
+  .animate-alarm-ring {
+    animation: none !important;
+  }
+}
+
+/* Smooth custom scrollbar inside horizontal tables */
+.cryo-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.cryo-scroll::-webkit-scrollbar-track {
+  background: #edf2f9;
+  border-radius: 9999px;
+}
+.cryo-scroll::-webkit-scrollbar-thumb {
+  background: #c1d3eb;
+  border-radius: 9999px;
+}
+.cryo-scroll::-webkit-scrollbar-thumb:hover {
+  background: #8ea9cf;
+}
+
+/* Clean neo-guardian card shadow utility */
+.cryo-card-shadow {
+  box-shadow: 0 14px 36px -18px rgba(10, 29, 59, 0.16), 0 1px 2px rgba(10, 29, 59, 0.04);
+}
+.cryo-hero-card-shadow {
+  box-shadow: 0 24px 60px -20px rgba(6, 20, 43, 0.55);
+}
+
+.hero-navy-grid {
+  background-image:
+    radial-gradient(ellipse 75% 55% at 72% 42%, rgba(14, 165, 233, 0.18), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 18% 82%, rgba(22, 59, 115, 0.45), transparent 65%),
+    linear-gradient(180deg, #06142b 0%, #0a1d3b 55%, #0e2852 100%);
+}
