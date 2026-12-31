@@ -16,21 +16,20 @@ export const ExperimentsSection: React.FC = () => {
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0284C7] mb-2">
-              Bench Validation Protocol · One Change at a Time
+            <p className="text-xs font-bold uppercase tracking-wider text-[#2E5FA8] mb-2">
+              How we test · one change at a time
             </p>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#0A1D3B] [text-wrap:balance]">
-              Six bench experiments (E1–E6)
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#0E2F5E] [text-wrap:balance]">
+              Six experiments, one question each
             </h2>
             <p className="mt-2 text-[#475569] max-w-[65ch]">
-              Standard setup unless noted: Cooling Layer B, dry hair pad, 50 mL/min scaled flow, MgSO₄ eutectic pouches.
-              All graphs below are calibrated <strong className="text-[#0A1D3B]">modeled predictions (±3°C)</strong> to be
-              replaced with Phase 2 measurements.
+              The prototype is built and the tests are running now. Until each test is finished, its graph shows our{' '}
+              <strong className="text-[#0E2F5E]">prediction (±3°C)</strong>, not a measurement.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 text-[#92400E] text-xs font-bold whitespace-nowrap self-start md:self-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FEF3C7] border border-[#F5C04A]/40 text-[#92400E] text-xs font-bold whitespace-nowrap self-start md:self-auto">
             <Info className="w-4 h-4 shrink-0" />
-            Modeled Data (±3°C Uncertainty)
+            Predictions (±3°C)
           </div>
         </div>
 
@@ -45,8 +44,8 @@ export const ExperimentsSection: React.FC = () => {
                 onClick={() => setSelectedId(exp.id)}
                 className={`text-left rounded-2xl p-5 border transition-all cursor-pointer flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-[#0A1D3B] text-white border-[#0A1D3B] cryo-card-shadow'
-                    : 'bg-[#F6F9FD] text-[#0A1D3B] border-[#DCE6F4] hover:border-[#0284C7] hover:bg-white'
+                    ? 'bg-[#0E2F5E] text-white border-[#0E2F5E] cryo-card-shadow'
+                    : 'bg-[#F6F9FD] text-[#0E2F5E] border-[#DCE6F4] hover:border-[#2E5FA8] hover:bg-white'
                 }`}
               >
                 <div>
@@ -54,9 +53,9 @@ export const ExperimentsSection: React.FC = () => {
                     <span
                       className={`font-mono font-bold text-xs px-2 py-0.5 rounded ${
                         isSelected
-                          ? 'bg-[#0EA5E9] text-white'
+                          ? 'bg-[#2E5FA8] text-white'
                           : exp.isKey
-                          ? 'bg-[#E0F2FE] text-[#0369A1]'
+                          ? 'bg-[#DCE8F5] text-[#234C8C]'
                           : 'bg-[#DCE6F4] text-[#334155]'
                       }`}
                     >
@@ -73,7 +72,7 @@ export const ExperimentsSection: React.FC = () => {
                 </div>
                 <div
                   className={`mt-4 pt-3 border-t text-[11.5px] font-mono font-semibold ${
-                    isSelected ? 'border-white/15 text-[#7DD3FC]' : 'border-[#DCE6F4] text-[#0284C7]'
+                    isSelected ? 'border-white/15 text-[#A9C4E2]' : 'border-[#DCE6F4] text-[#2E5FA8]'
                   }`}
                 >
                   {exp.modeledPrediction.split('—')[0].trim()}
@@ -87,30 +86,30 @@ export const ExperimentsSection: React.FC = () => {
         <div className="rounded-2xl bg-[#F4F8FD] border border-[#DCE6F4] p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Specs */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0284C7]">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#2E5FA8]">
               <FlaskConical className="w-4 h-4" />
               {active.id} Protocol Specification (Modeled)
             </div>
-            <h3 className="font-display font-extrabold text-2xl text-[#0A1D3B]">{active.title}</h3>
+            <h3 className="font-display font-extrabold text-2xl text-[#0E2F5E]">{active.title}</h3>
             <p className="text-sm text-[#334155] leading-relaxed">{active.detailNote}</p>
 
             <dl className="space-y-2.5 pt-2 border-t border-[#DCE6F4] text-xs">
               <div className="grid grid-cols-3 gap-2">
                 <dt className="font-bold text-[#64748B]">Variable Changed</dt>
-                <dd className="col-span-2 text-[#0A1D3B] font-medium">{active.variableChanged}</dd>
+                <dd className="col-span-2 text-[#0E2F5E] font-medium">{active.variableChanged}</dd>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <dt className="font-bold text-[#64748B]">Measured Metric</dt>
-                <dd className="col-span-2 text-[#0A1D3B] font-medium">{active.metric}</dd>
+                <dd className="col-span-2 text-[#0E2F5E] font-medium">{active.metric}</dd>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <dt className="font-bold text-[#64748B]">Modeled Result</dt>
-                <dd className="col-span-2 text-[#0284C7] font-mono font-bold">{active.modeledPrediction}</dd>
+                <dd className="col-span-2 text-[#2E5FA8] font-mono font-bold">{active.modeledPrediction}</dd>
               </div>
             </dl>
 
             {/* Core Equations from PDF */}
-            <div className="rounded-xl bg-white border border-[#DCE6F4] p-3.5 text-xs font-mono text-[#0A1D3B] space-y-1">
+            <div className="rounded-xl bg-white border border-[#DCE6F4] p-3.5 text-xs font-mono text-[#0E2F5E] space-y-1">
               <div className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#64748B] mb-1">
                 Bench Analysis Equations (A = 0.01 m²)
               </div>
@@ -123,7 +122,7 @@ export const ExperimentsSection: React.FC = () => {
           {/* Right Modeled Prediction SVG Graph tailored to Selected Experiment */}
           <div className="lg:col-span-7 rounded-xl bg-white border border-[#DCE6F4] p-4">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold text-[#0A1D3B]">
+              <span className="text-xs font-bold text-[#0E2F5E]">
                 {active.id === 'E1' && 'Modeled Melting Curve — 100 g Eutectic vs. Plain Ice'}
                 {(active.id === 'E2' || active.id === 'E3') && 'Modeled 40-Min Skin Temp (Dry Hair Pad)'}
                 {active.id === 'E4' && 'Modeled Skin Temp by Contact Layer (18–22°C Band)'}
@@ -156,7 +155,7 @@ export const ExperimentsSection: React.FC = () => {
                 <path
                   d="M56 176 Q74 108, 120 108 L268 108 C312 108, 344 54, 424 34"
                   fill="none"
-                  stroke="#0284C7"
+                  stroke="#2E5FA8"
                   strokeWidth="3"
                 />
                 {/* Eutectic: flat near -3.7°C then rises */}
@@ -166,7 +165,7 @@ export const ExperimentsSection: React.FC = () => {
                   stroke="#EA580C"
                   strokeWidth="3"
                 />
-                <text x="148" y="96" fontSize="11" fontWeight="700" fill="#0284C7">
+                <text x="148" y="96" fontSize="11" fontWeight="700" fill="#2E5FA8">
                   Plain ice: 0.0°C plateau
                 </text>
                 <text x="166" y="142" fontSize="11" fontWeight="700" fill="#EA580C">
@@ -195,7 +194,7 @@ export const ExperimentsSection: React.FC = () => {
                 ))}
                 <line x1="173" y1="24" x2="173" y2="195" stroke="#64748B" strokeDasharray="4 3" strokeWidth="1" />
                 <text x="114" y="42" textAnchor="middle" fontSize="10" fill="#64748B" fontWeight="600">Warm-up</text>
-                <text x="180" y="42" fontSize="10" fill="#0369A1" fontWeight="600">Pump on</text>
+                <text x="180" y="42" fontSize="10" fill="#234C8C" fontWeight="600">Pump on</text>
                 <text x="64" y="133" fontSize="9.5" fill="#059669" fontWeight="700">Target 18–22°C</text>
 
                 {/* Layer A + eutectic ≈ 22.0°C */}
@@ -203,7 +202,7 @@ export const ExperimentsSection: React.FC = () => {
                 {/* Layer B + plain ice ≈ 20.3°C */}
                 <path d="M56 56 L173 56 C205 118, 240 131, 524 131" fill="none" stroke="#EA580C" strokeWidth="2.6" />
                 {/* Layer B + eutectic ≈ 19.0°C */}
-                <path d="M56 56 L173 56 C205 124, 240 139, 524 139" fill="none" stroke="#0284C7" strokeWidth="3.2" />
+                <path d="M56 56 L173 56 C205 124, 240 139, 524 139" fill="none" stroke="#2E5FA8" strokeWidth="3.2" />
 
                 <text x="520" y="114" textAnchor="end" fontSize="10" fontWeight="700" fill="#16A34A">
                   Layer A + eutectic ≈ 22.0°C
@@ -211,7 +210,7 @@ export const ExperimentsSection: React.FC = () => {
                 <text x="520" y="128" textAnchor="end" fontSize="10" fontWeight="700" fill="#EA580C">
                   Layer B + plain ice ≈ 20.3°C
                 </text>
-                <text x="520" y="158" textAnchor="end" fontSize="10" fontWeight="700" fill="#0284C7">
+                <text x="520" y="158" textAnchor="end" fontSize="10" fontWeight="700" fill="#2E5FA8">
                   Layer B + eutectic ≈ 19.0°C
                 </text>
               </svg>
@@ -241,7 +240,7 @@ export const ExperimentsSection: React.FC = () => {
                   const y = 44 + idx * 32;
                   return (
                     <g key={row.label}>
-                      <text x="152" y={y + 4} textAnchor="end" fontSize="11" fontWeight="600" fill="#0A1D3B">
+                      <text x="152" y={y + 4} textAnchor="end" fontSize="11" fontWeight="600" fill="#0E2F5E">
                         {row.label}
                       </text>
                       <line
@@ -253,14 +252,14 @@ export const ExperimentsSection: React.FC = () => {
                         strokeWidth="3"
                         strokeLinecap="round"
                       />
-                      <circle cx={165 + (row.val / 32) * 340} cy={y} r="6.5" fill={row.val >= 18 && row.val <= 22 ? '#059669' : '#0284C7'} stroke="#FFFFFF" strokeWidth="1.5" />
+                      <circle cx={165 + (row.val / 32) * 340} cy={y} r="6.5" fill={row.val >= 18 && row.val <= 22 ? '#059669' : '#2E5FA8'} stroke="#FFFFFF" strokeWidth="1.5" />
                       <text
                         x={165 + (row.max / 32) * 340 + 8}
                         y={y + 4}
                         fontSize="10.5"
                         fontFamily="IBM Plex Mono"
                         fontWeight="700"
-                        fill="#0A1D3B"
+                        fill="#0E2F5E"
                       >
                         ~{row.val}°C
                       </text>
@@ -282,11 +281,11 @@ export const ExperimentsSection: React.FC = () => {
                   const x = 114 + idx * 140;
                   return (
                     <g key={bar.flow}>
-                      <rect x={x} y={190 - bar.barH} width="84" height={bar.barH} rx="10" fill={idx === 1 ? '#0284C7' : '#0E2852'} />
-                      <text x={x + 42} y={190 - bar.barH - 8} textAnchor="middle" fontSize="12" fontFamily="IBM Plex Mono" fontWeight="700" fill="#0A1D3B">
+                      <rect x={x} y={190 - bar.barH} width="84" height={bar.barH} rx="10" fill={idx === 1 ? '#2E5FA8' : '#17407A'} />
+                      <text x={x + 42} y={190 - bar.barH - 8} textAnchor="middle" fontSize="12" fontFamily="IBM Plex Mono" fontWeight="700" fill="#0E2F5E">
                         {bar.temp.toFixed(1)}°C
                       </text>
-                      <text x={x + 42} y={190 - bar.barH + 22} textAnchor="middle" fontSize="10" fontFamily="IBM Plex Mono" fontWeight="600" fill="#E0F2FE">
+                      <text x={x + 42} y={190 - bar.barH + 22} textAnchor="middle" fontSize="10" fontFamily="IBM Plex Mono" fontWeight="600" fill="#DCE8F5">
                         {bar.delta}
                       </text>
                       <text x={x + 42} y="212" textAnchor="middle" fontSize="11" fontWeight="600" fill="#334155">
@@ -309,22 +308,22 @@ export const ExperimentsSection: React.FC = () => {
                   const maxW = 300;
                   return (
                     <g key={row.label}>
-                      <text x="16" y={y + 12} fontSize="11.5" fontWeight="700" fill="#0A1D3B">
+                      <text x="16" y={y + 12} fontSize="11.5" fontWeight="700" fill="#0E2F5E">
                         {row.label}
                       </text>
                       <text x="16" y={y + 27} fontSize="10" fill="#64748B">
                         {row.swaps} (1 kg flat)
                       </text>
-                      <rect x="190" y={y} width={maxW} height="24" rx="8" fill="#EDF2F9" />
-                      <rect x="190" y={y} width={(row.maxKg / 5.5) * maxW} height="24" rx="8" fill="#0284C7" opacity="0.35" />
-                      <rect x="190" y={y} width={(row.minKg / 5.5) * maxW} height="24" rx="8" fill="#0284C7" />
+                      <rect x="190" y={y} width={maxW} height="24" rx="8" fill="#E3ECF7" />
+                      <rect x="190" y={y} width={(row.maxKg / 5.5) * maxW} height="24" rx="8" fill="#2E5FA8" opacity="0.35" />
+                      <rect x="190" y={y} width={(row.minKg / 5.5) * maxW} height="24" rx="8" fill="#2E5FA8" />
                       <text
                         x={198 + (row.maxKg / 5.5) * maxW}
                         y={y + 16}
                         fontSize="11"
                         fontFamily="IBM Plex Mono"
                         fontWeight="700"
-                        fill="#0A1D3B"
+                        fill="#0E2F5E"
                       >
                         {row.minKg}–{row.maxKg} kg
                       </text>
@@ -347,8 +346,8 @@ export const ExperimentsSection: React.FC = () => {
             { value: '≤ 22.0°C', label: 'Skin temp with dry hair pad (E3/E4)' },
             { value: '± 0.5°C', label: 'Repeat-run agreement tolerance' },
           ].map((mark) => (
-            <div key={mark.label} className="rounded-xl bg-[#EDF2F9] border border-[#DCE6F4] p-4">
-              <div className="font-mono font-bold text-lg text-[#0A1D3B] tabular-nums">{mark.value}</div>
+            <div key={mark.label} className="rounded-xl bg-[#E3ECF7] border border-[#DCE6F4] p-4">
+              <div className="font-mono font-bold text-lg text-[#0E2F5E] tabular-nums">{mark.value}</div>
               <div className="text-xs text-[#475569] mt-1">{mark.label}</div>
             </div>
           ))}

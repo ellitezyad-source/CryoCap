@@ -38,7 +38,7 @@ export interface PinoutEntry {
 export interface RoadmapPhase {
   phase: string;
   title: string;
-  status: 'Current' | 'Next' | 'Future';
+  status: 'Done' | 'Now' | 'Later';
   timeframe: string;
   summary: string;
   deliverables: string[];
@@ -447,10 +447,10 @@ export const ESP32_PINOUT: PinoutEntry[] = [
 export const ROADMAP_PHASES: RoadmapPhase[] = [
   {
     phase: 'Phase 1',
-    title: 'Digital Twin & System Architecture',
-    status: 'Current',
-    timeframe: 'Completed / Active',
-    summary: 'Calibrated heat-flow modeling, safety-chain redesign, poster corrections, and ESP32 firmware planning before physical bench runs.',
+    title: 'Model and design',
+    status: 'Done',
+    timeframe: 'Finished',
+    summary: 'We calculated the heat flow, chose the pouch and designed three guards for the heater.',
     deliverables: [
       'Corrected 30% glycerol properties (1,075 kg/m³, -9.5°C fp) and MgSO₄·11H₂O hydrate formula',
       'Designed 3-layer heater safety chain (2 A fuse, KSD301 60°C NC switch, 45°C ESP32 cut-off)',
@@ -460,10 +460,10 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
   },
   {
     phase: 'Phase 2',
-    title: 'BASEF Physical Bench Validation',
-    status: 'Next',
-    timeframe: 'Pre-Fair Build & Testing',
-    summary: 'Assemble the 10×10 cm heated bench plate (no human subjects), calibrate all 6 NTC sensors in ice water and 37°C reference bath, and execute E1–E6.',
+    title: 'Prototype and tests',
+    status: 'Now',
+    timeframe: 'Prototype built, testing now',
+    summary: 'The prototype is finished. Now we measure how well it cools, without testing on people.',
     deliverables: [
       'Measure baseline P_loss with lid on and pump off before running E1–E6',
       'Record empirical curves for E1 (10 freeze–thaw cycles), E2 (eutectic vs. ice), and E3 (Layer A vs. B)',
@@ -474,8 +474,8 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
   {
     phase: 'Phase 3',
     title: 'Clinical Pilot & Regulatory Path',
-    status: 'Future',
-    timeframe: 'Post-Fair Translation',
+    status: 'Later',
+    timeframe: 'After the fair',
     summary: 'Partner with Egyptian university oncology units and NGO hospitals (such as Baheya) for ethics-approved feasibility trials and local manufacturing.',
     deliverables: [
       'Obtain IRB / ethics committee approval before any human-participant testing or surveys',
@@ -493,7 +493,7 @@ export const JUDGE_QA: JudgeQA[] = [
   },
   {
     question: 'What scalp temperature did you achieve?',
-    answer: 'Phase 1 reports modeled scalp-skin predictions (~19.0°C for Layer B + eutectic + dry hair), never coolant temperature. Physical bench measurements will replace modeled graphs in Phase 2.',
+    answer: 'The prototype is built and we are measuring now. Our model predicts about 19°C on the skin sensor (Layer B, eutectic pouch, dry hair, ±3°C). We always report skin temperature, never coolant temperature.',
   },
   {
     question: 'Why choose MgSO₄ over NaCl, KCl, or Na₂SO₄?',
@@ -501,7 +501,7 @@ export const JUDGE_QA: JudgeQA[] = [
   },
   {
     question: 'Did you test CryoCap on people?',
-    answer: 'No, deliberately. ISEF/BASEF rules require IRB approval and prohibit unapproved medical procedures on humans; Phase 2 uses a calibrated 10×10 cm heated aluminum bench plate and mannequin head.',
+    answer: 'No, deliberately. ISEF/BASEF rules require IRB approval and prohibit unapproved medical procedures on humans. We test on a calibrated 10×10 cm heated aluminum bench plate and mannequin head.',
   },
   {
     question: 'How long does one frozen cartridge last?',

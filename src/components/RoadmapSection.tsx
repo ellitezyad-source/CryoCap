@@ -10,30 +10,29 @@ export const RoadmapSection: React.FC = () => {
     <section id="roadmap" className="pt-16 lg:pt-22">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0284C7] mb-2">
-            Development Timeline &amp; Translation Path
+          <p className="text-xs font-bold uppercase tracking-wider text-[#2E5FA8] mb-2">
+            What is next
           </p>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#0A1D3B] [text-wrap:balance]">
-            Phase 1 to clinical readiness
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#0E2F5E] [text-wrap:balance]">
+            From the first model to a hospital
           </h2>
           <p className="mt-2 text-[#475569] max-w-[65ch]">
-            A disciplined path from calibrated digital twin modeling to IRB-compliant physical bench validation,
-            ethics-approved hospital pilots, and Egyptian regulatory clearance.
+            The design is done and the prototype is built. We are testing it now. Hospitals come after an ethics approval.
           </p>
         </div>
 
         {/* 3-Phase Roadmap Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
           {ROADMAP_PHASES.map((phase) => {
-            const isCurrent = phase.status === 'Current';
-            const isNext = phase.status === 'Next';
+            const isCurrent = phase.status === 'Now';
+            const isDone = phase.status === 'Done';
             return (
               <div
                 key={phase.phase}
                 className={`rounded-2xl p-6 border flex flex-col justify-between ${
                   isCurrent
-                    ? 'bg-[#0A1D3B] text-white border-[#0A1D3B] cryo-card-shadow'
-                    : 'bg-white text-[#0A1D3B] border-[#DCE6F4] cryo-card-shadow'
+                    ? 'bg-[#0E2F5E] text-white border-[#0E2F5E] cryo-card-shadow'
+                    : 'bg-white text-[#0E2F5E] border-[#DCE6F4] cryo-card-shadow'
                 }`}
               >
                 <div>
@@ -41,10 +40,10 @@ export const RoadmapSection: React.FC = () => {
                     <span
                       className={`font-mono font-bold text-xs px-2.5 py-1 rounded-full ${
                         isCurrent
-                          ? 'bg-[#0EA5E9] text-white'
-                          : isNext
-                          ? 'bg-[#FEF3C7] text-[#92400E]'
-                          : 'bg-[#EDF2F9] text-[#475569]'
+                          ? 'bg-[#2E5FA8] text-white'
+                          : isDone
+                          ? 'bg-[#D1FAE5] text-[#065F46]'
+                          : 'bg-[#E3ECF7] text-[#475569]'
                       }`}
                     >
                       {phase.phase} · {phase.status}
@@ -62,10 +61,10 @@ export const RoadmapSection: React.FC = () => {
                   <ul className="mt-5 space-y-2.5 text-xs">
                     {phase.deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        {isCurrent ? (
-                          <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0 mt-0.5" />
-                        ) : isNext ? (
-                          <Clock className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                        {isDone ? (
+                          <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                        ) : isCurrent ? (
+                          <Clock className="w-4 h-4 text-[#F5C04A] shrink-0 mt-0.5" />
                         ) : (
                           <Circle className="w-3.5 h-3.5 text-[#94A3B8] shrink-0 mt-0.5" />
                         )}
@@ -79,14 +78,14 @@ export const RoadmapSection: React.FC = () => {
           })}
         </div>
 
-        {/* NeoGuardian-style Hospital Pilot Readiness Banner */}
-        <div className="rounded-3xl bg-[#0A1D3B] text-white p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center cryo-card-shadow">
+        {/* What a hospital pilot needs */}
+        <div className="rounded-3xl bg-[#0E2F5E] text-white p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center cryo-card-shadow">
           <div className="lg:col-span-6">
             <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-tight [text-wrap:balance]">
               Our hope is to test CryoCap with oncology units
             </h3>
             <p className="mt-2.5 text-sm text-[#CBD5E1] max-w-[50ch]">
-              Strictly after physical bench verification (Phase 2), formal ethics/IRB approval, and these essential
+              Only after our tests are finished, a formal ethics/IRB approval, and these essential
               clinical additions:
             </p>
           </div>
@@ -107,8 +106,8 @@ export const RoadmapSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Expandable Accordions echoing NeoGuardian "Literature cited v" band */}
-      <div className="border-t border-[#DCE6F4] bg-[#E6EDF7]/60">
+      {/* Questions and sources */}
+      <div className="border-t border-[#DCE6F4] bg-[#D3E1F1]/60">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-[#C1D3EB]/60">
           {/* Judge Q&A Accordion */}
           <div>
@@ -118,18 +117,18 @@ export const RoadmapSection: React.FC = () => {
               aria-expanded={qaOpen}
               className="w-full py-5 flex items-center justify-between text-left cursor-pointer group"
             >
-              <span className="font-display font-extrabold text-base sm:text-lg text-[#0A1D3B] group-hover:text-[#0284C7] transition-colors">
+              <span className="font-display font-extrabold text-base sm:text-lg text-[#0E2F5E] group-hover:text-[#2E5FA8] transition-colors">
                 Key judge questions &amp; verified answers
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-[#0A1D3B] transition-transform duration-200 ${qaOpen ? 'rotate-180' : ''}`}
+                className={`w-5 h-5 text-[#0E2F5E] transition-transform duration-200 ${qaOpen ? 'rotate-180' : ''}`}
               />
             </button>
             {qaOpen && (
               <div className="pb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {JUDGE_QA.map((item) => (
                   <div key={item.question} className="rounded-xl bg-white border border-[#DCE6F4] p-4">
-                    <h4 className="font-display font-bold text-sm text-[#0A1D3B]">{item.question}</h4>
+                    <h4 className="font-display font-bold text-sm text-[#0E2F5E]">{item.question}</h4>
                     <p className="mt-1.5 text-xs text-[#475569] leading-relaxed">{item.answer}</p>
                   </div>
                 ))}
@@ -145,20 +144,20 @@ export const RoadmapSection: React.FC = () => {
               aria-expanded={citationsOpen}
               className="w-full py-5 flex items-center justify-between text-left cursor-pointer group"
             >
-              <span className="font-display font-extrabold text-base sm:text-lg text-[#0A1D3B] group-hover:text-[#0284C7] transition-colors">
+              <span className="font-display font-extrabold text-base sm:text-lg text-[#0E2F5E] group-hover:text-[#2E5FA8] transition-colors">
                 Literature cited
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-[#0A1D3B] transition-transform duration-200 ${citationsOpen ? 'rotate-180' : ''}`}
+                className={`w-5 h-5 text-[#0E2F5E] transition-transform duration-200 ${citationsOpen ? 'rotate-180' : ''}`}
               />
             </button>
             {citationsOpen && (
               <ol className="pb-6 space-y-2.5 text-xs text-[#334155]">
                 {CITATIONS.map((c, idx) => (
                   <li key={c.authors} className="rounded-xl bg-white border border-[#DCE6F4] p-3.5 flex gap-3">
-                    <span className="font-mono font-bold text-[#0284C7] shrink-0">[{idx + 1}]</span>
+                    <span className="font-mono font-bold text-[#2E5FA8] shrink-0">[{idx + 1}]</span>
                     <div>
-                      <span className="font-bold text-[#0A1D3B]">{c.authors}.</span> {c.title}.{' '}
+                      <span className="font-bold text-[#0E2F5E]">{c.authors}.</span> {c.title}.{' '}
                       <span className="italic text-[#64748B]">{c.venue}.</span>
                     </div>
                   </li>
