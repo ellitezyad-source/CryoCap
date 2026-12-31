@@ -45,6 +45,7 @@ interface SimulatorSectionProps {
   doseMinutes: number;
   cartridgeSwaps: number;
   motionPaused: boolean;
+  onToggleMotion: () => void;
   onUpdateConfig: (patch: Partial<SimConfig>) => void;
   onTogglePlay: () => void;
   onReset: () => void;
@@ -63,6 +64,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
   doseMinutes,
   cartridgeSwaps,
   motionPaused,
+  onToggleMotion,
   onUpdateConfig,
   onTogglePlay,
   onReset,
@@ -99,37 +101,45 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
       {/* Section Heading */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0284C7] mb-2">
-            Interactive Digital Twin · Modeled Physics
+          <p className="text-xs font-bold uppercase tracking-wider text-[#2E5FA8] mb-2">
+            Simulator · calculated, not measured
           </p>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#0A1D3B] [text-wrap:balance]">
-            If a fault happens, the safety chain stops it
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#0E2F5E] [text-wrap:balance]">
+            Try CryoCap yourself
           </h2>
           <p className="mt-2 text-[#475569] max-w-[65ch]">
-            Adjust coolant chemistry, cap contact geometry, hair insulation, and flow rate. Observe calibrated
-            equilibrium skin temperatures (T5/T6), cooling dose time inside 18–22°C, PCM depletion, and the
-            3-layer heater protection chain.
+            Change the pouch, the cooling layer, the hair and the pump, and watch the skin get colder. Then cause a
+            fault and see which guard stops the heater.
           </p>
         </div>
 
+        <div className="flex flex-wrap gap-2.5">
+        <button
+          type="button"
+          onClick={onToggleMotion}
+          className="px-4 py-2.5 rounded-xl bg-white border border-[#C1D3EB] text-[#0E2F5E] text-xs font-bold hover:bg-[#F4F8FD] transition-colors whitespace-nowrap cursor-pointer"
+        >
+          {motionPaused ? 'Resume motion' : 'Pause motion'}
+        </button>
         <button
           type="button"
           onClick={handleExportCsv}
-          className="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2.5 rounded-xl bg-white border border-[#C1D3EB] text-[#0A1D3B] text-xs font-bold hover:bg-[#F4F8FD] hover:border-[#0284C7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#C1D3EB] text-[#0E2F5E] text-xs font-bold hover:bg-[#F4F8FD] hover:border-[#2E5FA8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <Download className="w-4 h-4 text-[#0284C7]" />
+          <Download className="w-4 h-4 text-[#2E5FA8]" />
           {csvFeedback ?? 'Export CSV Log (10 s)'}
         </button>
+        </div>
       </div>
 
       {/* Main Clinical Monitor Window */}
       <div className="rounded-3xl bg-white border border-[#DCE6F4] cryo-card-shadow overflow-hidden">
         {/* Top Monitor Window Chrome */}
-        <div className="bg-[#0A1D3B] text-white px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#0E2F5E] text-white px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="flex items-center gap-1.5" aria-hidden="true">
               <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]/85" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]/85" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#F5C04A]/85" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]/85" />
             </div>
             <span className="font-mono text-xs text-[#CBD5E1] truncate">
@@ -149,7 +159,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
               aria-selected={viewport === 'patient'}
               onClick={() => setViewport('patient')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                viewport === 'patient' ? 'bg-white text-[#0A1D3B]' : 'text-white/80 hover:text-white'
+                viewport === 'patient' ? 'bg-white text-[#0E2F5E]' : 'text-white/80 hover:text-white'
               }`}
             >
               <UserRound className="w-3.5 h-3.5" />
@@ -161,7 +171,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
               aria-selected={viewport === 'plate'}
               onClick={() => setViewport('plate')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                viewport === 'plate' ? 'bg-white text-[#0A1D3B]' : 'text-white/80 hover:text-white'
+                viewport === 'plate' ? 'bg-white text-[#0E2F5E]' : 'text-white/80 hover:text-white'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -197,7 +207,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
         {needsCartridgeSwap && !safety.activeAlarmTitle && (
           <div
             role="status"
-            className="bg-[#FEF3C7] border-b border-[#F59E0B]/40 px-5 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="bg-[#FEF3C7] border-b border-[#F5C04A]/40 px-5 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="flex items-center gap-2.5 text-sm font-bold text-[#92400E]">
               <AlertTriangle className="w-4.5 h-4.5 text-[#D97706] shrink-0" />
@@ -247,7 +257,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                 <button
                   type="button"
                   onClick={onTogglePlay}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A1D3B] text-white text-xs font-bold hover:bg-[#163B73] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0E2F5E] text-white text-xs font-bold hover:bg-[#17407A] transition-colors cursor-pointer"
                 >
                   {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                   {isPlaying ? 'Pause' : 'Play'}
@@ -255,7 +265,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                 <button
                   type="button"
                   onClick={onReset}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#C1D3EB] text-[#0A1D3B] text-xs font-bold hover:bg-[#EDF2F9] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#C1D3EB] text-[#0E2F5E] text-xs font-bold hover:bg-[#E3ECF7] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Reset
@@ -272,7 +282,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                       type="button"
                       onClick={() => onChangeSpeed(s)}
                       className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold transition-colors cursor-pointer ${
-                        speed === s ? 'bg-white text-[#0A1D3B] shadow-xs' : 'text-[#475569] hover:text-[#0A1D3B]'
+                        speed === s ? 'bg-white text-[#0E2F5E] shadow-xs' : 'text-[#475569] hover:text-[#0E2F5E]'
                       }`}
                     >
                       {s}x
@@ -286,14 +296,14 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                 <div className="flex-1 h-2 rounded-full bg-[#DCE6F4] overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-150 ${
-                      faultState !== 'none' ? 'bg-[#EF4444]' : 'bg-[#0284C7]'
+                      faultState !== 'none' ? 'bg-[#EF4444]' : 'bg-[#2E5FA8]'
                     }`}
                     style={{
                       width: `${Math.min(100, (latest.timeMin / presetMeta.durationMin) * 100)}%`,
                     }}
                   />
                 </div>
-                <span className="text-xs font-mono font-semibold text-[#0A1D3B] tabular-nums whitespace-nowrap">
+                <span className="text-xs font-mono font-semibold text-[#0E2F5E] tabular-nums whitespace-nowrap">
                   {latest.timeMin.toFixed(1)}m / {presetMeta.durationMin}m
                 </span>
               </div>
@@ -306,7 +316,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
             <div className="rounded-xl bg-[#F6F9FD] border border-[#DCE6F4] p-4 space-y-4">
               {/* Coolant */}
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-[#0A1D3B] mb-1.5">
+                <div className="flex items-center justify-between text-xs font-bold text-[#0E2F5E] mb-1.5">
                   <span>Coolant PCM Pouches</span>
                   <span className="font-mono font-medium text-[#64748B]">
                     {config.coolant === 'eutectic' ? '−3.7°C' : '0.0°C'}
@@ -325,8 +335,8 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                       onClick={() => onUpdateConfig({ coolant: opt.id })}
                       className={`px-3 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                         config.coolant === opt.id
-                          ? 'bg-[#0A1D3B] text-white border-[#0A1D3B]'
-                          : 'bg-white text-[#334155] border-[#DCE6F4] hover:border-[#0284C7]'
+                          ? 'bg-[#0E2F5E] text-white border-[#0E2F5E]'
+                          : 'bg-white text-[#334155] border-[#DCE6F4] hover:border-[#2E5FA8]'
                       }`}
                     >
                       {opt.label}
@@ -337,7 +347,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
 
               {/* Cap Layer */}
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-[#0A1D3B] mb-1.5">
+                <div className="flex items-center justify-between text-xs font-bold text-[#0E2F5E] mb-1.5">
                   <span>Cooling Cap Layer</span>
                   <span className="font-mono font-medium text-[#64748B]">
                     {config.layer === 'layerB' ? 'Wide Contact' : '15 mm Pitch'}
@@ -356,8 +366,8 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                       onClick={() => onUpdateConfig({ layer: opt.id })}
                       className={`px-3 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                         config.layer === opt.id
-                          ? 'bg-[#0A1D3B] text-white border-[#0A1D3B]'
-                          : 'bg-white text-[#334155] border-[#DCE6F4] hover:border-[#0284C7]'
+                          ? 'bg-[#0E2F5E] text-white border-[#0E2F5E]'
+                          : 'bg-white text-[#334155] border-[#DCE6F4] hover:border-[#2E5FA8]'
                       }`}
                     >
                       {opt.label}
@@ -368,7 +378,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
 
               {/* Hair Condition */}
               <div>
-                <label htmlFor="hair-select" className="flex items-center justify-between text-xs font-bold text-[#0A1D3B] mb-1.5">
+                <label htmlFor="hair-select" className="flex items-center justify-between text-xs font-bold text-[#0E2F5E] mb-1.5">
                   <span>Hair / Contact Layer (E4)</span>
                   <span className="font-mono font-medium text-[#64748B]">
                     {HAIR_OPTIONS[config.hair].dryBaselineNote}
@@ -378,7 +388,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                   id="hair-select"
                   value={config.hair}
                   onChange={(e) => onUpdateConfig({ hair: e.target.value as HairCondition })}
-                  className="w-full px-3 py-2 rounded-lg bg-white border border-[#C1D3EB] text-xs font-semibold text-[#0A1D3B] focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]"
+                  className="w-full px-3 py-2 rounded-lg bg-white border border-[#C1D3EB] text-xs font-semibold text-[#0E2F5E] focus:outline-none focus:ring-2 focus:ring-[#2E5FA8]"
                 >
                   {(Object.keys(HAIR_OPTIONS) as HairCondition[]).map((key) => (
                     <option key={key} value={key}>
@@ -390,9 +400,9 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
 
               {/* Flow Rate */}
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-[#0A1D3B] mb-1.5">
+                <div className="flex items-center justify-between text-xs font-bold text-[#0E2F5E] mb-1.5">
                   <span className="inline-flex items-center gap-1">
-                    <Droplets className="w-3.5 h-3.5 text-[#0284C7]" />
+                    <Droplets className="w-3.5 h-3.5 text-[#2E5FA8]" />
                     Flow Rate (Bench Scale)
                   </span>
                   <span className="font-mono font-medium text-[#64748B]">
@@ -407,8 +417,8 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                       onClick={() => onUpdateConfig({ flowRate: rate })}
                       className={`px-2 py-2 rounded-lg text-xs font-mono font-bold border transition-colors cursor-pointer ${
                         config.flowRate === rate
-                          ? 'bg-[#0284C7] text-white border-[#0284C7]'
-                          : 'bg-white text-[#334155] border-[#DCE6F4] hover:border-[#0284C7]'
+                          ? 'bg-[#2E5FA8] text-white border-[#2E5FA8]'
+                          : 'bg-white text-[#334155] border-[#DCE6F4] hover:border-[#2E5FA8]'
                       }`}
                     >
                       {rate} mL/m
@@ -419,9 +429,9 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
 
               {/* Session Preset */}
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-[#0A1D3B] mb-1.5">
+                <div className="flex items-center justify-between text-xs font-bold text-[#0E2F5E] mb-1.5">
                   <span>Session Preset</span>
-                  <span className="font-mono font-medium text-[#0284C7]">
+                  <span className="font-mono font-medium text-[#2E5FA8]">
                     Target ≈ {calibratedTarget.toFixed(1)}°C
                   </span>
                 </div>
@@ -433,8 +443,8 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                       onClick={() => onUpdateConfig({ preset: p })}
                       className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                         config.preset === p
-                          ? 'bg-[#E0F2FE] text-[#0369A1] border-[#0284C7]'
-                          : 'bg-white text-[#475569] border-[#DCE6F4] hover:border-[#0284C7]'
+                          ? 'bg-[#DCE8F5] text-[#234C8C] border-[#2E5FA8]'
+                          : 'bg-white text-[#475569] border-[#DCE6F4] hover:border-[#2E5FA8]'
                       }`}
                     >
                       {PRESET_CONFIG[p].shortLabel}
@@ -445,10 +455,10 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
             </div>
 
             {/* Cooling Dose Record Card (NeoGuardian cream-amber / crisp white contrast card) */}
-            <div className="rounded-xl bg-[#0E2852] text-white p-4">
+            <div className="rounded-xl bg-[#17407A] text-white p-4">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-display font-bold text-sm">Cooling Dose Record</h3>
-                <span className="text-[11px] font-mono text-[#7DD3FC]">
+                <span className="text-[11px] font-mono text-[#A9C4E2]">
                   Hold: {calibratedHeatW.toFixed(1)} W
                 </span>
               </div>
@@ -463,7 +473,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                 </div>
                 <div className="rounded-lg bg-white/10 p-2.5">
                   <div className="text-[10px] text-[#CBD5E1]">P_cool Live</div>
-                  <div className="font-mono font-bold text-lg tabular-nums text-[#7DD3FC]">
+                  <div className="font-mono font-bold text-lg tabular-nums text-[#A9C4E2]">
                     {latest.pCoolW.toFixed(2)}
                     <span className="text-[10px] ml-0.5 font-normal">W</span>
                   </div>
@@ -489,9 +499,9 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
                       latest.pcmRemainingPct <= 18
-                        ? 'bg-[#F59E0B]'
+                        ? 'bg-[#F5C04A]'
                         : latest.pcmRemainingPct <= 40
-                        ? 'bg-[#38BDF8]'
+                        ? 'bg-[#A9C4E2]'
                         : 'bg-[#10B981]'
                     }`}
                     style={{ width: `${latest.pcmRemainingPct}%` }}
@@ -527,7 +537,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
           <div className="xl:col-span-4 flex flex-col justify-between rounded-xl bg-white border border-[#DCE6F4] p-4">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <h3 className="font-display font-bold text-sm text-[#0A1D3B] inline-flex items-center gap-1.5">
+                <h3 className="font-display font-bold text-sm text-[#0E2F5E] inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-[#059669]" />
                   3-Layer Safety Fault Tester
                 </h3>
@@ -572,7 +582,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                       }`}
                     >
                       <div className="min-w-0">
-                        <div className={`text-xs font-bold ${isTripped ? 'text-[#991B1B]' : 'text-[#0A1D3B]'}`}>
+                        <div className={`text-xs font-bold ${isTripped ? 'text-[#991B1B]' : 'text-[#0E2F5E]'}`}>
                           {item.layer}
                         </div>
                         <div className="text-[10.5px] text-[#64748B] truncate">{item.desc}</div>
@@ -600,7 +610,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                 className={`w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                   faultState === 'mosfet_stuck'
                     ? 'bg-[#DC2626] text-white border-[#DC2626]'
-                    : 'bg-[#FEF3C7] text-[#92400E] border-[#F59E0B]/40 hover:bg-[#FDE68A]'
+                    : 'bg-[#FEF3C7] text-[#92400E] border-[#F5C04A]/40 hover:bg-[#FDE68A]'
                 }`}
               >
                 <Flame className="w-3.5 h-3.5" />
@@ -612,7 +622,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                 className={`w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                   faultState === 'pump_stall'
                     ? 'bg-[#DC2626] text-white border-[#DC2626]'
-                    : 'bg-[#EDF2F9] text-[#0A1D3B] border-[#C1D3EB] hover:bg-[#DCE6F4]'
+                    : 'bg-[#E3ECF7] text-[#0E2F5E] border-[#C1D3EB] hover:bg-[#DCE6F4]'
                 }`}
               >
                 <AlertTriangle className="w-3.5 h-3.5" />
@@ -622,7 +632,7 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({
                 type="button"
                 onClick={() => onTriggerFault('none')}
                 disabled={faultState === 'none'}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border border-[#DCE6F4] bg-white text-[#475569] hover:text-[#0A1D3B] hover:border-[#0A1D3B] disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border border-[#DCE6F4] bg-white text-[#475569] hover:text-[#0E2F5E] hover:border-[#0E2F5E] disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset Safety Faults

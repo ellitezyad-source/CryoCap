@@ -1,6 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
-import { DeckStage } from './components/deck/DeckStage';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SimulatorSection } from './components/SimulatorSection';
@@ -26,22 +24,6 @@ const INITIAL_CONFIG: SimConfig = {
   preset: 'bench40',
 };
 
-const WEBSITE_HASHES = new Set([
-  '#overview',
-  '#simulator',
-  '#experiments',
-  '#materials',
-  '#hardware',
-  '#roadmap',
-]);
-
-function getInitialViewMode(): 'deck' | 'simulator' {
-  if (typeof window !== 'undefined' && WEBSITE_HASHES.has(window.location.hash)) {
-    return 'simulator';
-  }
-  return 'deck';
-}
-
 function buildHistoryUpTo(config: SimConfig, endTimeSec: number): {
   history: TelemetryPoint[];
   energyUsedKJ: number;
@@ -61,7 +43,6 @@ function buildHistoryUpTo(config: SimConfig, endTimeSec: number): {
 }
 
 export function App() {
-  const [viewMode, setViewMode] = useState<'deck' | 'simulator'>(getInitialViewMode);
   const [config, setConfig] = useState<SimConfig>(INITIAL_CONFIG);
   const [speed, setSpeed] = useState<1 | 10 | 60>(10);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -201,74 +182,11 @@ export function App() {
     document.getElementById('simulator')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
-  const handleHeroFaultDemo = useCallback(() => {
-    scrollToSimulator();
-    if (faultState === 'none') {
-      handleTriggerFault('mosfet_stuck');
-    }
-  }, [faultState, handleTriggerFault, scrollToSimulator]);
-
-  const openWebsite = useCallback((sectionId = 'overview') => {
-    setViewMode('simulator');
-    const targetHash = `#${sectionId}`;
-    if (window.location.hash !== targetHash) {
-      window.history.replaceState(null, '', targetHash);
-    }
-    window.setTimeout(() => {
-      if (sectionId === 'overview') {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      } else {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 60);
-  }, []);
-
-  const openDeck = useCallback(() => {
-    setViewMode('deck');
-    if (window.location.hash !== '#deck') {
-      window.history.replaceState(null, '', '#deck');
-    }
-  }, []);
-
-  useEffect(() => {
-    const onHashChange = () => {
-      const h = window.location.hash;
-      if (WEBSITE_HASHES.has(h)) {
-        setViewMode('simulator');
-      } else if (h === '#deck' || h === '#slides' || h === '') {
-        setViewMode('deck');
-      }
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-
-  if (viewMode === 'deck') {
-    return <DeckStage onOpenSimulator={openWebsite} />;
-  }
-
   return (
-    <div className={`min-h-screen flex flex-col bg-[#EDF2F9] text-[#0A1D3B] ${motionPaused ? 'motion-paused' : ''}`}>
-      <Navbar onOpenDeck={openDeck} />
-      <button
-        type="button"
-        onClick={openDeck}
-        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0A1D3B] hover:bg-[#0E2852] text-white text-sm font-semibold shadow-xl border border-white/15 transition-colors cursor-pointer"
-      >
-        <ArrowLeft className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
-        Back to 12-Slide Deck
-      </button>
+    <div className={`min-h-screen flex flex-col bg-[#E3ECF7] text-[#0E2F5E] ${motionPaused ? 'motion-paused' : ''}`}>
+      <Navbar />
       <main className="flex-1">
-        <HeroSection
-          latest={latest}
-          faultState={faultState}
-          doseMinutes={doseMinutes}
-          motionPaused={motionPaused}
-          onToggleMotion={() => setMotionPaused((p) => !p)}
-          onJumpToSimulator={scrollToSimulator}
-          onTriggerDemoAlert={handleHeroFaultDemo}
-          onOpenDeck={openDeck}
-        />
+        <HeroSection onJumpToSimulator={scrollToSimulator} />
 
         <SimulatorSection
           config={config}
@@ -286,6 +204,7 @@ export function App() {
           onChangeSpeed={setSpeed}
           onTriggerFault={handleTriggerFault}
           onSwapCartridge={handleSwapCartridge}
+          onToggleMotion={() => setMotionPaused((p) => !p)}
         />
 
         <ExperimentsSection />
